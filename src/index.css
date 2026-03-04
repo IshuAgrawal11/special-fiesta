@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #050505;
+  --color-neon-blue: #00f0ff;
+  --color-haki-red: #ff003c;
+  --color-haki-purple: #b026ff;
+
+  --color-accent: var(--color-haki-red);
+
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  :root {
+    --color-accent: #ff003c;
+    /* Haki Red */
+  }
+
+  :root.haki-mode {
+    --color-accent: #b026ff;
+    /* Haki Purple */
+  }
+
+  * {
+    cursor: none !important;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: white;
+    font-family: var(--font-inter);
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glitch-effect {
+    position: relative;
+    color: white;
+    text-shadow: 0.05em 0 0 rgba(255, 0, 60, 0.75),
+      -0.025em -0.05em 0 rgba(0, 240, 255, 0.75),
+      0.025em 0.05em 0 rgba(0, 255, 0, 0.75);
+    animation: glitch 500ms infinite;
+  }
+
+  .scanlines {
+    background: linear-gradient(to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0) 50%,
+        rgba(0, 0, 0, 0.1) 50%,
+        rgba(0, 0, 0, 0.1));
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .neon-border {
+    box-shadow: 0 0 10px var(--color-accent), inset 0 0 10px var(--color-accent);
+    border: 1px solid var(--color-accent);
+  }
+
+  .neon-border-blue {
+    box-shadow: 0 0 10px var(--color-neon-blue), inset 0 0 10px var(--color-neon-blue);
+    border: 1px solid var(--color-neon-blue);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 10px var(--color-accent), 0 0 20px var(--color-accent);
+  }
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: 0.05em 0 0 rgba(255, 0, 60, 0.75),
+      -0.05em -0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.025em 0.05em 0 rgba(0, 255, 0, 0.75);
+  }
+
+  14% {
+    text-shadow: 0.05em 0 0 rgba(255, 0, 60, 0.75),
+      -0.05em -0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.025em 0.05em 0 rgba(0, 255, 0, 0.75);
+  }
+
+  15% {
+    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 60, 0.75),
+      0.025em 0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.05em -0.05em 0 rgba(0, 255, 0, 0.75);
+  }
+
+  49% {
+    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 60, 0.75),
+      0.025em 0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.05em -0.05em 0 rgba(0, 255, 0, 0.75);
+  }
+
+  50% {
+    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 60, 0.75),
+      0.05em 0 0 rgba(0, 240, 255, 0.75),
+      0 -0.05em 0 rgba(0, 255, 0, 0.75);
+  }
+
+  99% {
+    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 60, 0.75),
+      0.05em 0 0 rgba(0, 240, 255, 0.75),
+      0 -0.05em 0 rgba(0, 255, 0, 0.75);
+  }
+
+  100% {
+    text-shadow: -0.025em 0 0 rgba(255, 0, 60, 0.75),
+      -0.025em -0.025em 0 rgba(0, 240, 255, 0.75),
+      -0.025em -0.05em 0 rgba(0, 255, 0, 0.75);
+  }
+}
